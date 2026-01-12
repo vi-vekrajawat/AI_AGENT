@@ -53,7 +53,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(agent_router)
 
-@app.get("/api")
+@app.get("/api/")
 async def root():
     return {
         "message": "Personal AI Operating System API",
