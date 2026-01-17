@@ -48,15 +48,15 @@ class CalendarTool(BaseTool):
     async def execute(self, function: str, **kwargs) -> Dict[str, Any]:
         """Execute Calendar functions"""
         if function == "create_event":
-            return await self.create_event(**kwargs)
+            return self.create_event(**kwargs)
         elif function == "list_events":
-            return await self.list_events(**kwargs)
+            return self.list_events(**kwargs)
         elif function == "delete_event":
-            return await self.delete_event(**kwargs)
+            return self.delete_event(**kwargs)
         else:
             return {"error": f"Unknown function: {function}"}
     
-    async def create_event(self, title: str, start_time: str, end_time: str, description: Optional[str] = None, attendees: Optional[List[str]] = None) -> Dict[str, Any]:
+    def create_event(self, title: str, start_time: str, end_time: str, description: Optional[str] = None, attendees: Optional[List[str]] = None) -> Dict[str, Any]:
         """Create a calendar event"""
         try:
             if not self.service:
@@ -97,7 +97,7 @@ class CalendarTool(BaseTool):
         except Exception as e:
             return {"error": f"Failed to create event: {str(e)}"}
     
-    async def list_events(self, max_results: int = 10, time_min: Optional[str] = None) -> Dict[str, Any]:
+    def list_events(self, max_results: int = 10, time_min: Optional[str] = None) -> Dict[str, Any]:
         """List upcoming calendar events"""
         try:
             if not self.service:
@@ -143,7 +143,7 @@ class CalendarTool(BaseTool):
         except Exception as e:
             return {"error": f"Failed to list events: {str(e)}"}
     
-    async def delete_event(self, event_id: str) -> Dict[str, Any]:
+    def delete_event(self, event_id: str) -> Dict[str, Any]:
         """Delete a calendar event"""
         try:
             if not self.service:

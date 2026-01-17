@@ -87,3 +87,15 @@ class UserPreferences(BaseModel):
     permission_mode: PermissionMode = PermissionMode.MANUAL
     auto_approve_tools: List[ToolType] = []
     notification_preferences: Dict[str, bool] = {}
+
+class ReframeEmailRequest(BaseModel):
+    subject: str
+    body: str
+
+class AdjustTextLengthRequest(BaseModel):
+    text: str
+    adjustment: str  # 'shorter' or 'longer'
+
+class ReframeEventRequest(BaseModel):
+    title: str
+    description: str

@@ -1,4 +1,4 @@
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+from mock_llm import LlmChat, UserMessage
 from typing import Dict, Any, List, Optional
 import json
 import os
